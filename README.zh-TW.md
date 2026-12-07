@@ -214,7 +214,7 @@ A wave function is given by ...
 | 環境／指令 | 外觀 |
 |---|---|
 | `\begin{chapterintro}` | 灰色文字的章首說明 |
-| `\begin{statement}` | 英文原題，淺灰底、TeX Gyre Termes 字型。可以跨頁，續段右上角標「（續）」 |
+| `\begin{statement}` | 英文原題，淺灰底、TeX Gyre Termes 字型。放得進一頁的框不跨頁：頁上剩的空間不夠時，連同題目標題移到下一頁；超過 0.85 頁的框才跨頁，續段右上角標「（續）」。內容先當參數讀進來（排一次量高度），所以框內不能用 `\verb` |
 | `\begin{resultbox}[標籤]` | 淺橘底、左側橘條；選用標籤（例如 `[答案 (b)]`）以橘色粗體小字印在內容上方。不跨頁 |
 | `\keyresult{文字}` | 在文字模式中，參數置中放進 `resultbox`，數學要寫成 `$...$`（例如 `\keyresult{$A=1$}`）。在數學模式中，以橘色底標示該式（`\tcbhighmath`） |
 | `\begin{notebox}[標題]` | 淺藍底、左側藍條，標題預設為「說明」；可以跨頁 |

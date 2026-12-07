@@ -102,12 +102,30 @@
 % ---- 框 ----
 \newenvironment{chapterintro}{\par\color{qmuted}}{\par\vspace{0.4em}}
 
-% 題目（英文原題）。跨頁時續段右上角標「（續）」，免得看成新的一題（DE CH11 版面審查）。2026-10-27
-\newtcolorbox{statement}{enhanced,breakable,frame hidden,arc=2pt,
+% 題目（英文原題）。放得進一頁的整框不跨頁（擠不下就連同前面的題目標題移到下一頁；EM CH07、CH10–CH12 版面審查）。2026-12-07
+% 比 0.85 頁還長的才分頁，續段右上角標「（續）」，免得看成新的一題（DE CH11 版面審查）。2026-10-27
+% 做法：先把整框排進一個不輸出的盒子量高度，再決定用哪一種框；量的時候用掉的 equation、footnote 編號還原。
+\tcbset{codexstatement/.style={enhanced,frame hidden,arc=2pt,
   colback=qgraybg,left=10pt,right=10pt,top=6pt,bottom=6pt,
-  before skip=0.2em,after skip=0.9em,before upper={\statementfont},
+  before skip=0.2em,after skip=0.9em,before upper={\statementfont}}}
+\newtcolorbox{statementwhole}{codexstatement,unbreakable}
+\newtcolorbox{statementlong}{codexstatement,breakable,
   overlay middle and last={\node[anchor=north east,inner sep=0pt,font=\scriptsize,text=qmuted]
     at ([xshift=-6pt,yshift=-4pt]frame.north east) {（續）};}}
+\newsavebox{\codexstatementbox}
+\newcount\codexstatementeq
+\newcount\codexstatementfn
+\NewDocumentEnvironment{statement}{+b}{%
+  \codexstatementeq=\value{equation}\codexstatementfn=\value{footnote}%
+  \begin{lrbox}{\codexstatementbox}\begin{minipage}{\linewidth}%
+    \begin{statementwhole}#1\end{statementwhole}\end{minipage}\end{lrbox}%
+  \setcounter{equation}{\codexstatementeq}\setcounter{footnote}{\codexstatementfn}%
+  \par\nobreak% 不在題目標題（與出處行）和框之間分頁
+  \ifdim\dimexpr\ht\codexstatementbox+\dp\codexstatementbox\relax>0.85\textheight
+    \begin{statementlong}#1\end{statementlong}%
+  \else
+    \begin{statementwhole}#1\end{statementwhole}%
+  \fi}{}
 
 % 結果框；預設無標籤，需要時 \begin{resultbox}[答案 (b)]
 \newtcolorbox{resultbox}[1][]{enhanced,frame hidden,sharp corners,

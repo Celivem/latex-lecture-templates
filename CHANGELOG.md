@@ -8,6 +8,14 @@ every such change is listed below.
 
 ## [Unreleased]
 
+### Changed
+
+- `statement` (solutions): a problem box that fits on one page is no longer
+  split across pages; it moves to the next page together with the problem
+  heading. Only a box taller than 0.85 of the text height breaks, with
+  「（續）」 on the continuation parts. The body is now read as an argument, so
+  `\verb` cannot be used inside it.
+
 ## [0.1.0] - 2026-11-15
 
 First public release.

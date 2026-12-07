@@ -214,7 +214,7 @@ The footer shows the centred page number. There is no automatic section numberin
 | Environment / command | Appearance |
 |---|---|
 | `\begin{chapterintro}` | Chapter introduction in grey text |
-| `\begin{statement}` | The original English problem in a light-grey box set in TeX Gyre Termes. It can break across pages; continuation parts are marked 「（續）」 in the top-right corner |
+| `\begin{statement}` | The original English problem in a light-grey box set in TeX Gyre Termes. A box that fits on a page is not split: if it does not fit in the remaining space, it moves to the next page together with the problem heading. Only a box taller than 0.85 of a page breaks across pages, with continuation parts marked 「（續）」 in the top-right corner. The body is read as an argument (it is typeset once to measure it), so `\verb` cannot be used inside |
 | `\begin{resultbox}[label]` | Light-orange box with an orange bar on the left; the optional label (e.g. `[答案 (b)]`) is printed in small bold orange above the content. Does not break across pages |
 | `\keyresult{text}` | In text mode: the argument is centred inside a `resultbox`, so write math as `$...$` (e.g. `\keyresult{$A=1$}`). In math mode: the formula is highlighted with an orange background (`\tcbhighmath`) |
 | `\begin{notebox}[title]` | Light-blue box with a blue bar, title default 「說明」; can break across pages |
